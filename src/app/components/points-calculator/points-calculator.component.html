@@ -1,0 +1,48 @@
+<section class="points-card">
+	<h1>Loyalty Points Calculator</h1>
+
+	<div class="form-row">
+		<label for="amount">Amount ($)</label>
+		<input
+			id="amount"
+			type="number"
+			min="1"
+			[(ngModel)]="amount"
+			placeholder="Enter amount"
+		/>
+	</div>
+
+	<div class="form-row">
+		<label for="date">Transaction Date</label>
+		<input
+			id="date"
+			type="date"
+			[(ngModel)]="date"
+		/>
+	</div>
+
+	<button type="button" (click)="addTransaction()">Add Transaction</button>
+
+	<h2>Total Points: {{ totalPoints }}</h2>
+
+	@if (transactions.length > 0) {
+		<table>
+			<thead>
+				<tr>
+					<th>Amount</th>
+					<th>Date</th>
+					<th>Points</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (transaction of transactions; track $index) {
+					<tr>
+						<td>${{ transaction.amount }}</td>
+						<td>{{ transaction.date }}</td>
+						<td>{{ pointsFor(transaction) }}</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	}
+</section>
