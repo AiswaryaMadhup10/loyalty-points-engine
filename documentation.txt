@@ -1,0 +1,19 @@
+[points-calculator.component.ts] -> [constructor]
+Purpose: Injects the loyalty service dependency so the component can delegate points calculation logic instead of duplicating business rules.
+Params: (LoyaltyService loyaltyService)
+Last Updated: (2026-04-23)
+
+[points-calculator.component.ts] -> [addTransaction]
+Purpose: Validates user input, adds a new transaction to the local list when valid, and resets form fields for the next entry.
+Params: (none)
+Last Updated: (2026-04-23)
+
+[points-calculator.component.ts] -> [totalPoints]
+Purpose: Computes and returns the aggregate points for all captured transactions by calling the service.
+Params: (none)
+Last Updated: (2026-04-23)
+
+[points-calculator.component.ts] -> [pointsFor]
+Purpose: Returns the calculated points for an individual transaction, used for row-level display in the transaction list.
+Params: (Transaction transaction)
+Last Updated: (2026-04-23)
